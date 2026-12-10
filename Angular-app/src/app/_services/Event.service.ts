@@ -8,7 +8,7 @@ import { Event } from '../_models/Event';
 })
 export class EventService {
 
-  baseURL = 'http://DESKTOP-2:5002/api/event'
+  baseURL = '/api/event';
 
   constructor(private http: HttpClient) { }
 

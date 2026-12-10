@@ -1,0 +1,21 @@
+name: CI Docker
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  docker:
+    runs-on: [self-hosted, Windows, X64]
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Validar configuración Docker
+        run: docker compose config
+
+      - name: Construir contenedores
+        run: docker compose build
